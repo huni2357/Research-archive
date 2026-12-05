@@ -47,7 +47,7 @@
 
 #### Scaled Dot-Product Attention
 - input consists of queries and key matrix $K$ of dimension $d_k$, and value matrix $V$ of dimension $d_v$
--$ Attention(Q,K,V) = softmax(QK^T/sqrt(d_k))V$
+- $Attention(Q,K,V) = softmax(QK^T/sqrt(d_k))V$
 - 
 
 #### Multi-Head Attention
