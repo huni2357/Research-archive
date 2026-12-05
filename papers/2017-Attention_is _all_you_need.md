@@ -39,12 +39,16 @@
 #### Decoder
 - N = 6 layers
 - inserts the third sub-layer
-  - multi-head attention over output of encoder stack 
-
+  - multi-head attention over output of encoder stack
+  - masked self-attention 
 
 ### 3.2 Attention
+- Attention function maps query and set of key-value pair to output
 
 #### Scaled Dot-Product Attention
+- input consists of queries and key matrix K of dimension d_k, and value matrix V of dimension d_v
+- Attention(Q,K,V) = softmax(QK^T/sqrt(d_k))V
+- 
 
 #### Multi-Head Attention
 
