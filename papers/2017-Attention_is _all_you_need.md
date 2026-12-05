@@ -69,6 +69,7 @@ $$
 
 ### 3.3 Position-wise Feed-Forward Networks
 - each layers in encoder and decoder contatins FFN(Feed-Forward Network)
+  
 $$
 \operatorname{FFN}(x)
 =\max(0,xW_1+b_1)W_2+b_2
