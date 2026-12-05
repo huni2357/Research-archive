@@ -71,8 +71,7 @@ $$
 - each layers in encoder and decoder contatins FFN(Feed-Forward Network)
   
 $$
-\operatorname{FFN}(x)
-=\max(0,xW_1+b_1)W_2+b_2
+FFN(x) =\max(0,xW_1+b_1)W_2+b_2
 $$
 - consists of two linear transformation with ReLU( = max(0,x)) activation
 
