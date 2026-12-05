@@ -47,19 +47,48 @@
 
 #### Scaled Dot-Product Attention
 - input consists of queries and key matrix $K$ of dimension $d_k$, and value matrix $V$ of dimension $d_v$
-- $Attention(Q,K,V) = softmax(QK^T/sqrt(d_k))V$
-- 
+- $Attention(Q,K,V) = softmax(\frac{QK^T}/\sqrt{d_k})V$
+  - We scale the dot products by $\frac{1}{\sqrt{d_k}}$ because of variance growth for dot products
 
 #### Multi-Head Attention
+- Instead of performing single attention, linearly project the queries, keys, and values h times to each dimensions, then concatenated and projected
+- $$
+\begin{aligned}
+\operatorname{MultiHead}(Q,K,V)
+&=\operatorname{Concat}(\operatorname{head}_1,\ldots,\operatorname{head}_h)W^O\\
+\text{where }\operatorname{head}_i
+&=\operatorname{Attention}(QW_i^Q,KW_i^K,VW_i^V)
+\end{aligned}
+$$
+- the total computational cost is similar to single head attention
 
 #### Applications of Attention
+- during encoder-decoder attention layer, allow decoders to attend over all position in input sequence
+- during encoder, allow each encoder to attend all position
+- during decoder, allow each decoder to attend positions up and including
 
 ### 3.3 Position-wise Feed-Forward Networks
+- each layers in encoder and decoder contatins FFN(Feed-Forward Network)
+$$
+\operatorname{FFN}(x)
+=\max(0,xW_1+b_1)W_2+b_2
+$$
+- consists of two linear transformation with ReLU( = max(0,x)) activation
 
 ### 3.4 Embeddings and Softmax
+- Embedding convert input token and output token to vector of dimension $d_model$
+- the two embedding layer, linear transformations use same weight matrix
 
 ### 3.5 Positional Encoding
-
+- Positional encoding gives information about position of token in sequence
+$$
+\begin{aligned}
+PE_{(pos,2i)}
+&=\sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)\\
+PE_{(pos,2i+1)}
+&=\cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)
+\end{aligned}
+- For fixed k, $PE_{pos+k}$ can be obtained linearly from $PE_{pos}$
 ## 4. Why Self-Attention
 
 ## 5. Training
