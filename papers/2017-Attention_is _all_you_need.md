@@ -47,12 +47,12 @@
 
 #### Scaled Dot-Product Attention
 - input consists of queries and key matrix $K$ of dimension $d_k$, and value matrix $V$ of dimension $d_v$
-- $Attention(Q,K,V) = softmax(\frac{QK^T}/\sqrt{d_k})V$
+- $Attention(Q,K,V) = softmax(\frac{QK^T}{\sqrt{d_k}})V$
   - We scale the dot products by $\frac{1}{\sqrt{d_k}}$ because of variance growth for dot products
 
 #### Multi-Head Attention
 - Instead of performing single attention, linearly project the queries, keys, and values h times to each dimensions, then concatenated and projected
-- $$
+$$
 \begin{aligned}
 \operatorname{MultiHead}(Q,K,V)
 &=\operatorname{Concat}(\operatorname{head}_1,\ldots,\operatorname{head}_h)W^O\\
