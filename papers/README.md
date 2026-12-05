@@ -7,3 +7,4 @@
 - Mathematics
 
 ## Reading lists
+- Attention is All You Need
