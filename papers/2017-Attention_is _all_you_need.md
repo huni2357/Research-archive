@@ -81,14 +81,14 @@ $$
 
 ### 3.5 Positional Encoding
 - Positional encoding gives information about position of token in sequence
-$$
+```math
 \begin{aligned}
 PE_{(pos,2i)}
 &=\sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)\\
 PE_{(pos,2i+1)}
 &=\cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)
 \end{aligned}
-$$
+```
 - For fixed k, $PE_{pos+k}$ can be obtained linearly from $PE_{pos}$
 ## 4. Why Self-Attention
 
