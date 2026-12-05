@@ -29,6 +29,19 @@
 
 ### 3.1 Encoder and Decoder Stacks
 
+#### Encoder
+- N = 6 layers
+- 2 identical sub-layers
+  - multi-head self-attention mechanism
+  - positionwise fully connected feed-forward network
+- produce output of 512 dimension
+  
+#### Decoder
+- N = 6 layers
+- inserts the third sub-layer
+  - multi-head attention over output of encoder stack 
+
+
 ### 3.2 Attention
 
 #### Scaled Dot-Product Attention
