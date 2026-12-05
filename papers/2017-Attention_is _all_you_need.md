@@ -1,1 +1,66 @@
-# Attention is all you need
+# Attention Is All You Need
+
+## Paper Information
+- Authors: Vaswani et al.
+- Published: NeurIPS 2017
+- Paper: https://arxiv.org/abs/1706.03762
+- Status: Reading
+- Keywords: Transformer, Attention, NLP
+
+## Reading Progress
+- [ ] Abstract
+- [ ] 1. Introduction
+- [ ] 2. Background
+- [ ] 3. Model Architecture
+- [ ] 4. Why Self-Attention
+- [ ] 5. Training
+- [ ] 6. Results
+- [ ] 7. Conclusion
+
+---
+
+## Abstract
+
+## 1. Introduction
+
+## 2. Background
+
+## 3. Model Architecture
+
+### 3.1 Encoder and Decoder Stacks
+
+### 3.2 Attention
+
+#### Scaled Dot-Product Attention
+
+#### Multi-Head Attention
+
+#### Applications of Attention
+
+### 3.3 Position-wise Feed-Forward Networks
+
+### 3.4 Embeddings and Softmax
+
+### 3.5 Positional Encoding
+
+## 4. Why Self-Attention
+
+## 5. Training
+
+## 6. Results
+
+## 7. Conclusion
+
+---
+
+## Mathematical Analysis
+
+## Key Contributions
+
+## Limitations
+
+## My Thoughts
+
+## Research Questions
+
+## Further Reading
