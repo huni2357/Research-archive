@@ -52,14 +52,14 @@
 
 #### Multi-Head Attention
 - Instead of performing single attention, linearly project the queries, keys, and values h times to each dimensions, then concatenated and projected
-$$
+```math
 \begin{aligned}
-\operatorname{MultiHead}(Q,K,V)
-&=\operatorname{Concat}(\operatorname{head}_1,\ldots,\operatorname{head}_h)W^O\\
-\text{where }\operatorname{head}_i
-&=\operatorname{Attention}(QW_i^Q,KW_i^K,VW_i^V)
+\mathrm{MultiHead}(Q,K,V)
+&= \mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h)W^O \\
+\mathrm{head}_i
+&= \mathrm{Attention}(QW_i^Q,KW_i^K,VW_i^V)
 \end{aligned}
-$$
+```
 - the total computational cost is similar to single head attention
 
 #### Applications of Attention
