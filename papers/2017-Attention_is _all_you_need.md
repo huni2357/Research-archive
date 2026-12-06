@@ -90,7 +90,7 @@ PE_{(pos,2i+1)}
 - short maximum path length makes it easier to learn long-range dependencies
 - restricted self-attention reduces computational complexity from $O(n^2d)$ to $O(rnd)$, but increases maximum path length to $O(n/r)$
 - attention heads can capture different syntactic and semantic relationships
-- | Layer | Complexity / layer | Sequential ops | Max path length |
+| Layer | Complexity / layer | Sequential ops | Max path length |
 |---|---|---|---|
 | Self-Attention | $O(n^2d)$ | $O(1)$ | $O(1)$ |
 | Recurrent | $O(nd^2)$ | $O(n)$ | $O(n)$ |
