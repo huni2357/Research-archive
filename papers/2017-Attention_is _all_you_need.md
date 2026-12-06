@@ -78,8 +78,17 @@ PE_{(pos,2i+1)}
 \end{aligned}
 ```
 - For fixed k, $PE_{pos+k}$ can be obtained linearly from $PE_{pos}$
-## 4. Why Self-Attention
 
+## 4. Why Self-Attention
+- compare self-attention with recurrent and convolutional layers based on three criteria
+  - computational complexity per layer
+  - number of sequential operations
+  - maximum path length
+- self-attention has lower computational complexity than recurrent layers when $n < d$
+- allows parallel computation with $O(1)$ sequential operations
+- short maximum path length makes it easier to learn long-range dependencies
+- restricted self-attention reduces computational complexity from $O(n^2d)$ to $O(rnd)$, but increases maximum path length to $O(n/r)$
+- attention heads can capture different syntactic and semantic relationships
 ## 5. Training
 
 ## 6. Results
