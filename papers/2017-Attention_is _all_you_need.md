@@ -89,21 +89,64 @@ PE_{(pos,2i+1)}
 - short maximum path length makes it easier to learn long-range dependencies
 - restricted self-attention reduces computational complexity from $O(n^2d)$ to $O(rnd)$, but increases maximum path length to $O(n/r)$
 - attention heads can capture different syntactic and semantic relationships
-## 5. Training
 
+## 5. Training
+### 5.1 Training Data and Batching
+- WMT 2014 English-German and English-French datasets
+- each batch contains approximately 25,000 source and 25,000 target tokens
+
+### 5.2 Hardware and Schedule
+- 8 NVIDIA P100 GPUs
+- base model: 100,000 steps (12 hours)
+- big model: 300,000 steps (3.5 days)
+
+### 5.3 Optimizer
+- Adam optimizer with $\beta_1=0.9$, $\beta_2=0.98$, $\epsilon=10^{-9}$
+
+```math
+\mathrm{lrate}
+=d_{\mathrm{model}}^{-0.5}
+\cdot\min(t^{-0.5},tw^{-1.5})
+```
+
+- learning rate increases linearly during warmup steps ($w=4000$)
+- decreases proportionally to the inverse square root of step number afterward
+
+### 5.4 Regularization
+- residual dropout with $P_{drop}=0.1$ for the base model
+- label smoothing with $\epsilon_{ls}=0.1$
+- label smoothing worsens perplexity but improves accuracy and BLEU score
+  
 ## 6. Results
+### 6.1 Machine Translation
+- Transformer achieves higher BLEU scores with lower training cost
+- Transformer (big): 28.4 BLEU on EN-DE and 41.8 on EN-FR (Table 2)
+
+### 6.2 Model Variations
+- single-head attention and too many heads reduce performance
+- reducing attention key dimension $d_k$ hurts model quality
+- larger models generally perform better
+- dropout helps prevent overfitting
+- sinusoidal and learned positional encodings produce similar results
+
+### 6.3 English Constituency Parsing
+- evaluates generalization to tasks other than machine translation
+- Transformer performs well with both large and limited training data
 
 ## 7. Conclusion
-
----
-
-## Mathematical Analysis
+- Transformer is based on attention mechanisms without recurrence or convolution
+- achieves better translation performance with shorter training time
+- future research directions
+  - extend Transformer to images, audio, and video
+  - investigate local and restricted attention
+  - reduce sequential operations during generation
 
 ## Key Contributions
-
-## Limitations
+- Presentation of the transformer model based only on attention mechanisms
+- Faster training compared to recurrent or convolutional layer
 
 ## My Thoughts
+- 
 
 ## Research Questions
 
