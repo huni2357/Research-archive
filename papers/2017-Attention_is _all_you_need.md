@@ -146,8 +146,14 @@ PE_{(pos,2i+1)}
 - Faster training compared to recurrent or convolutional layer
 
 ## My Thoughts
-- 
+- Multi-head attention reminds me of divide-and-conquer algorithms such as merge sort.
+- I found it interesting that replacing recurrence with attention enables parallel computation.
+- I wonder how model architectures are related to hardware performance.
 
 ## Research Questions
+- Why did the authors choose N = 6 for both the encoder and decoder?
+- How does attention learn syntactic and semantic relationships between tokens?
+- Why was recurrence dominant before Transformer, despite existing parallel processing techniques?
+- Can model architectures be optimized for specific GPU architectures?
 
 ## Further Reading
