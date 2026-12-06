@@ -7,18 +7,6 @@
 - Status: Reading
 - Keywords: Transformer, Attention, NLP
 
-## Reading Progress
-- [ ] Abstract
-- [ ] 1. Introduction
-- [ ] 2. Background
-- [ ] 3. Model Architecture
-- [ ] 4. Why Self-Attention
-- [ ] 5. Training
-- [ ] 6. Results
-- [ ] 7. Conclusion
-
----
-
 ## Abstract
 
 ## 1. Introduction
