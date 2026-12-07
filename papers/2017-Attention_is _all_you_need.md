@@ -6,12 +6,21 @@
 - Paper: https://arxiv.org/abs/1706.03762
 - Status: Reading
 - Keywords: Transformer, Attention, NLP
-
+- 
 ## Abstract
-
+- The paper proposes transformer, an architecture based entirely on attention mechanisms without recurrence or convolution
+- enables greater parallelization and significantly reduces training time
+- demonstrates generalization to English constituency parsing
+  
 ## 1. Introduction
+- Recurrent models process tokens sequentially, precluding parallelization
+- attention mechanisms capture dependencies regardless of distance between tokens
+- enables greater parallelization and reduces training time
 
 ## 2. Background
+- convolutional models require multiple layers to connect distant positions
+- self-attention connects different positions within a single sequence
+- Transformer is the first sequence transduction model based entirely on attention without recurrence or convolution
 
 ## 3. Model Architecture
 
@@ -21,15 +30,17 @@
 - N = 6 layers
 - 2 identical sub-layers
   - multi-head self-attention mechanism
-  - positionwise fully connected feed-forward network
+  - position wise fully connected feed-forward network
 - produce output of 512 dimension
+- Output of each sub-layer is $LayerNorm(x + Sublayer(x))$
   
 #### Decoder
 - N = 6 layers
-- inserts the third sub-layer
+- inserts the third sub-layer, so total of 3 sub-layers
   - multi-head attention over output of encoder stack
-  - masked self-attention 
+  - masked self-attention
 - Output of each sub-layer is $LayerNorm(x + Sublayer(x))$
+
 
 ### 3.2 Attention
 - Attention function maps query and set of key-value pair to output
@@ -53,11 +64,11 @@
 
 #### Applications of Attention
 - during encoder-decoder attention layer, allow decoders to attend over all position in input sequence
-- during encoder, allow each encoder to attend all position
-- during decoder, allow each decoder to attend positions up and including
+- during encoder, allow each position to attend all position
+- during decoder, allow each position to attend positions up and including
 
 ### 3.3 Position-wise Feed-Forward Networks
-- each layers in encoder and decoder contatins FFN(Feed-Forward Network)
+- each layers in encoder and decoder contains FFN(Feed-Forward Network)
   
 $$
 FFN(x) =\max(0,xW_1+b_1)W_2+b_2
@@ -65,7 +76,7 @@ $$
 - consists of two linear transformation with ReLU( = max(0,x)) activation
 
 ### 3.4 Embeddings and Softmax
-- Embedding convert input token and output token to vector of dimension $d_model$
+- Embedding convert input token and output token to vector of dimension $d_{\text{model}}$.
 - the two embedding layer, linear transformations use same weight matrix
 
 ### 3.5 Positional Encoding
@@ -154,7 +165,6 @@ PE_{(pos,2i+1)}
 - Faster training compared to recurrent or convolutional layer
 
 ## My Thoughts
-- Multi-head attention reminds me of divide-and-conquer algorithms such as merge sort.
 - I found it interesting that replacing recurrence with attention enables parallel computation.
 - I wonder how model architectures are related to hardware performance.
 
