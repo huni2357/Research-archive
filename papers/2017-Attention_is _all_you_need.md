@@ -18,9 +18,11 @@
 - enables greater parallelization and reduces training time
 
 ## 2. Background
-- convolutional models require multiple layers to connect distant positions
-- self-attention connects different positions within a single sequence
-- Transformer is the first sequence transduction model based entirely on attention without recurrence or convolution
+- convolutional models (ConvS2S, ByteNet) require more operations to relate distant positions as distance grows
+- Transformer reduces this to a constant number of operations, at the cost of reduced effective resolution
+  - counteracted by Multi-Head Attention
+- self-attention relates different positions within a single sequence
+- Transformer is the first transduction model relying entirely on self-attention
 
 ## 3. Model Architecture
 
