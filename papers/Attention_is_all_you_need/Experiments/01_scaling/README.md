@@ -14,6 +14,19 @@
   - averaged over 100 trials for each $(n, d_k)$
 
 ## Results
+- the attention function returned the expected output and weight shapes
+- the sum of attention weights for each query was approximately 1
+
+### Experiment 1: Dot Product Variance
+- without scaling, the variance increased proportionally to $d_k$
+- with scaling, the variance remained approximately 1 regardless of $d_k$
+- the experimental results were consistent with the theoretical variance
+
+### Experiment 2: Softmax Saturation
+- without scaling, the maximum softmax probability approached 1 as $d_k$ increased
+- with scaling, the maximum probability remained relatively stable across different dimensions
+- increasing the number of keys generally reduced the average maximum probability
+- scaling reduced softmax saturation across all tested key counts
 
 ## Discussion
 
