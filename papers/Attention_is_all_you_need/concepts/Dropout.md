@@ -1,5 +1,8 @@
 # Dropout
 
+## Summary
+A regularization technique that randomly zeroes activations during training to reduce overfitting.
+
 ## Definition
 Let $p$ be the drop probability. During training, for an input $x \in \mathbb{R}^d$, sample a mask $m_i \sim \text{Bernoulli}(1-p)$ independently for each entry and compute
 
