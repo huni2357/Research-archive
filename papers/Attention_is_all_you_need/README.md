@@ -177,3 +177,11 @@ PE_{(pos,2i+1)}
 - Can model architectures be optimized for specific GPU architectures?
 
 ## Further Reading
+
+
+## Concepts
+- [Softmax](concepts/softmax.md)
+- [ReLU](concepts/ReLU.md)
+- [Embedding](concepts/embedding.md)
+- [Dropout](concepts/dropout.md)
+- [Autoregressive](concepts/autoregressive.md)
