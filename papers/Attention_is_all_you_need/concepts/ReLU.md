@@ -13,7 +13,3 @@ applied element-wise.
 - Without a nonlinearity, stacked linear maps collapse into one: $W_2(W_1 x) = (W_2 W_1)x$.
 - In Transformer: used in the FFN, $\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$.
 
-```mermaid
-flowchart LR
-  x --> Attention --> AddNorm1[Add & Norm] --> FFN --> AddNorm2[Add & Norm]
-```
