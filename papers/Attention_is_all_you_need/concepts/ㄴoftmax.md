@@ -1,5 +1,8 @@
 # Softmax
 
+## Summary
+Converts a vector of raw scores into a probability distribution. In attention, it decides how much weight each token gets.
+
 ## Definition
 For $z \in \mathbb{R}^n$,
 
