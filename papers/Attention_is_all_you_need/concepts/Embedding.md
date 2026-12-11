@@ -1,5 +1,8 @@
 # Embedding
 
+## Summary
+Maps each discrete token (an integer index) to a learnable dense vector, which is how text enters the network.
+
 ## Definition
 Let $V$ be the vocabulary size and $d$ the embedding dimension. An embedding layer has a learnable matrix $E \in \mathbb{R}^{V \times d}$ and maps a token index $t \in \{1, \dots, V\}$ to the $t$-th row:
 
