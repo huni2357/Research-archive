@@ -12,5 +12,5 @@ applied element-wise.
 - Dead ReLU: a unit whose input stays negative gets zero gradient and stops learning.
 - Without a nonlinearity, stacked linear maps collapse into one: $W_2(W_1 x) = (W_2 W_1)x$.
 - In Transformer: used in the FFN, $\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$.
-
-![ReLU graph](../assets/ReLU.png)
+- 
+![ReLU graph](assets/ReLU.png)
