@@ -1,5 +1,8 @@
 # ReLU
 
+## Summary
+A nonlinear activation that passes positive values through and zeroes out negative ones. It lets stacked layers learn more than a single linear map.
+
 ## Definition
 $$\text{ReLU}(z) = \max(0, z),$$
 
