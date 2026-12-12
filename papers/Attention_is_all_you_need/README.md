@@ -170,10 +170,13 @@ PE_{(pos,2i+1)}
 - I wonder how model architectures are related to hardware performance.
 
 ## Research Questions
-- Why did the authors choose N = 6 for both the encoder and decoder?
-- How does attention learn syntactic and semantic relationships between tokens?
-- Why was recurrence dominant before Transformer, despite existing parallel processing techniques?
-- Can model architectures be optimized for specific GPU architectures?
+* Why did the authors choose N = 6 for both the encoder and decoder?
+* How does attention learn syntactic and semantic relationships between tokens?
+* Why was recurrence dominant before Transformer, despite existing parallel processing techniques?
+* Can model architectures be optimized for specific GPU architectures?
+* Does Transformer work equally well for languages with different word order or writing systems, such as Korean, Chinese, and Japanese?
+* Can attention be computed only between related tokens (e.g. "a" and "tree") instead of all token pairs, to reduce computation?
+* How much power and memory does attention need for long sequences
 
 ## Further Reading
 
