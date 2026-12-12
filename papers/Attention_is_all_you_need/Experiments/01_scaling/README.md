@@ -45,3 +45,6 @@
   - but this growth is slow, so the absolute maximum probability still decreases with $n$
 
 ## Conclusion
+- scaling by $1/\sqrt{d_k}$ keeps the variance of each logit at about 1, so softmax behaves the same regardless of $d_k$
+- without scaling, softmax saturates and attention collapses onto a single key as $d_k$ grows
+- the remaining dependence on $n$ is not removed by scaling, since it comes from the number of keys, not the dimension
