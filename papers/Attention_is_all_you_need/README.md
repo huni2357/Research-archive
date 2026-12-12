@@ -4,9 +4,8 @@
 - Authors: Vaswani et al.
 - Published: NeurIPS 2017
 - Paper: https://arxiv.org/abs/1706.03762
-- Status: Reading
 - Keywords: Transformer, Attention, NLP
-- 
+ 
 ## Abstract
 - The paper proposes transformer, an architecture based entirely on attention mechanisms without recurrence or convolution
 - enables greater parallelization and significantly reduces training time
