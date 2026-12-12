@@ -30,4 +30,18 @@
 
 ## Discussion
 
+### Observations
+- without scaling, the maximum softmax probability approached 1 as $d_k$ increased
+  - this means the query attended almost entirely to a single key
+- with scaling, the maximum probability stayed almost constant across $d_k$, however the scaled result still depended on $n$
+  - $n$ = 10, 100, 1000 gave about 0.30, 0.08, 0.02
+
+### Why this happens
+- each raw logit $q \cdot k$ has variance $d_k$, so its standard deviation is $\sqrt{d_k}$
+- as $d_k$ grows, the gaps between logits grow, and the exponential in softmax amplifies these gaps
+- scaling by $1/\sqrt{d_k}$ keeps each logit at roughly $\mathcal{N}(0, 1)$, so the output no longer depends on $d_k$
+- the dependence on $n$ comes from the maximum of $n$ standard normal samples, which grows roughly like $\sqrt{2 \ln n}$
+  - the largest logit pulls further away from the others as $n$ grows, so the ratio to $1/n$ keeps increasing
+  - but this growth is slow, so the absolute maximum probability still decreases with $n$
+
 ## Conclusion
