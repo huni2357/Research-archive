@@ -80,19 +80,12 @@ q_3^{(i,k)} = Z_3 + M\left( N Z_1 Z_2 - Z_1 a_2^{(k)} - Z_2 \bar{a}_1^{(i)} + \s
 - main term is just uint8 matrix multiplication, so can use existing libraries (gemmlowp)
 
 ### 2.4 Implementation of a Typical Fused Layer
-- layer computes $y = Wx + b$ and activation
-- bias is int32
-  - scale : $S_1 S_2$
-  - zero-point : 0
-  - same scale as accumulator, so can be added directly
-  - bias error affects every output, so higher precision
-- one layer
-  1. accumulate in int32
-  2. add int32 bias
-  3. multiply $M$
-  4. add $Z_3$ and clamp to uint8
-  5. ReLU6 is just clamping, so merged into step 4
-- whole layer uses only integer arithmetic
+A layer computes $y = Wx + b$ and then applies an activation function. 2.2 and 2.3 cover $Wx$, and this section adds the bias and activation to the same integer pipeline.
+
+The bias is stored as int32 with scale $S_1 S_2$ and zero-point 0. Since this is the same scale as the int32 accumulator, the bias can be added directly. It uses higher precision because a bias error affects every output value.
+
+After adding the bias, the result is multiplied by $M$, $Z_3$ is added, and the value is clamped to uint8. ReLU6 is just clamping, so it is merged into this last step. As a result, the whole layer uses only integer arithmetic.
+
 ## 3. Training with Simulated Quantization
 
 ## 4. Experiments
