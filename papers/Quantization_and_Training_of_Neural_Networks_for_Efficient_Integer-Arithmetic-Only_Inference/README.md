@@ -31,6 +31,58 @@
   - goal: improve the latency-vs-accuracy tradeoff, measured on real hardware (ARM CPUs)
 
 ## 2. Quantized Inference
+- quantization scheme maps integer $q$ to real number $r$
+- integer-only arithmetic during inference, floating-point arithmetic during training
+- both use the same scheme, so the results are almost same
+
+### 2.1 Quantization Scheme
+- $r = S(q - Z)$
+  - $q$ : quantized integer (uint8)
+  - $S$ : scale, positive real number
+  - $Z$ : zero-point, integer that represents real 0
+- one $S$ and $Z$ for each weight array and activation array
+- $Z$ makes real 0 exactly representable, because 0 appears a lot (ReLU, padding)
+- real to integer : $q = \mathrm{round}(r/S) + Z$, clamped to $[0, 255]$
+  - rounding error is at most $S/2$
+
+### 2.2 Integer-Arithmetic-Only Matrix Multiplication
+- compute $r_3 = r_1 r_2$ with only $q_1, q_2$
+- put $r = S(q - Z)$ into $r_3^{(i,k)} = \sum_j r_1^{(i,j)} r_2^{(j,k)}$
+
+```math
+q_3^{(i,k)} = Z_3 + M \sum_j (q_1^{(i,j)} - Z_1)(q_2^{(j,k)} - Z_2), \qquad M = \frac{S_1 S_2}{S_3}
+```
+
+- sum is all integers, accumulated in int32
+- $M$ is the only real number, but it can be computed before inference
+- $0 < M < 1$, so $M = 2^{-n} M_0$ with $M_0 \in [0.5, 1)$
+  - $M_0$ : stored as int32 fixed-point, so integer multiplication
+  - $2^{-n}$ : bit shift
+
+### 2.3 Efficient Handling of Zero-Points
+- computing $(q_1 - Z_1)(q_2 - Z_2)$ directly needs $2N^3$ subtractions
+- expand the product
+
+```math
+q_3^{(i,k)} = Z_3 + M\left( N Z_1 Z_2 - Z_1 a_2^{(k)} - Z_2 \bar{a}_1^{(i)} + \sum_j q_1^{(i,j)} q_2^{(j,k)} \right)
+```
+
+- $\bar{a}_1^{(i)}$ : row sum of $q_1$, $a_2^{(k)}$ : column sum of $q_2$
+  - only $O(N^2)$, while main term is $O(N^3)$
+- main term is just uint8 matrix multiplication, so can use existing libraries (gemmlowp)
+
+### 2.4 Implementation of a Typical Fused Layer
+- layer computes $y = Wx + b$ and activation
+- bias is int32 with $S_{bias} = S_1 S_2$, $Z_{bias} = 0$
+  - same scale as accumulator, so can be added directly
+  - bias error affects every output, so higher precision
+- one layer
+  1. accumulate in int32
+  2. add int32 bias
+  3. multiply $M$
+  4. add $Z_3$ and clamp to uint8
+  5. ReLU6 is just clamping, so merged into step 4
+- whole layer uses only integer arithmetic
 
 ## 3. Training with Simulated Quantization
 
