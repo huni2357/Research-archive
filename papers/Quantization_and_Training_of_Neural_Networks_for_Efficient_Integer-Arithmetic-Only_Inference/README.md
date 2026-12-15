@@ -87,7 +87,60 @@ The bias is stored as int32 with scale $S_1 S_2$ and zero-point 0. Since this is
 After adding the bias, the result is multiplied by $M$, $Z_3$ is added, and the value is clamped to uint8. ReLU6 is just clamping, so it is merged into this last step. As a result, the whole layer uses only integer arithmetic.
 
 ## 3. Training with Simulated Quantization
+- post-training quantization does not work well for small models like MobileNet
+  - weight ranges differ a lot between channels, so small channels lose precision
+  - one outlier weight makes the range too wide, so other weights become inaccurate
+- simulate quantization in the forward pass during training
+  - model learns with quantization error and adapts to it
+  - backpropagation and weight updates are still done in float32
 
+```math
+q(r; a, b, n) = \mathrm{round}\left(\frac{\mathrm{clamp}(r; a, b) - a}{s}\right) s + a, \qquad s = \frac{b - a}{n - 1}
+```
+
+- $[a, b]$ : quantization range
+- $n = 256$ for 8-bit
+- result is still float, but restricted to quantized values
+- inserted where quantization happens during inference
+  - weights : before multiplication with input
+  - activations : after activation function or after bypass connection
+- after training, weights are converted to real integers once, and inference uses only integer arithmetic
+
+### 3.1 Learning Quantization Ranges
+- weights : $a = \min w$, $b = \max w$
+  - values are known directly, so min and max can be used
+- activations change with every input, but $S$ and $Z$ must be fixed before inference
+  - ranges are collected during training with EMA
+
+```math
+b_{new} = \alpha \, b_{old} + (1 - \alpha) \max(\text{batch})
+```
+
+- $\alpha$ is close to 1, so the range changes slowly over many steps
+  - one outlier batch does not make the range too wide
+- activation quantization is disabled at the start of training, because ranges change too fast
+- $a$ and $b$ are slightly adjusted so that 0 is exactly representable
+- values outside the range are clamped during inference
+
+### 3.2 Batch Normalization Folding
+- batch normalization (BN) normalizes the conv output, then scales and shifts with learned $\gamma$ and $\beta$
+
+```math
+y = \gamma \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta
+```
+
+- training : $\mu$ and $\sigma$ from the current batch
+- inference : $\mu$ and $\sigma$ are fixed (EMA), so BN is just a constant multiply and add
+- folding : merge BN into the conv weights and bias, so conv and BN become one operation
+
+```math
+w_{fold} = \frac{\gamma w}{\sqrt{EMA(\sigma_B^2) + \epsilon}}
+```
+
+- inference uses $w_{fold}$, so $w_{fold}$ is what gets quantized, not $w$
+- during training, BN is folded into the weights before simulated quantization
+  - quantization error during training matches the one during inference
+  - 
 ## 4. Experiments
 
 ## 5. Conclusion
