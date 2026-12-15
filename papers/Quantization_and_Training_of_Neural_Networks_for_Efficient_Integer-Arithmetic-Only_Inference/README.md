@@ -142,8 +142,35 @@ w_{fold} = \frac{\gamma w}{\sqrt{EMA(\sigma_B^2) + \epsilon}}
   - quantization error during training matches the one during inference
   - 
 ## 4. Experiments
+- two parts
+  - 4.1 : accuracy of quantized training on large networks
+  - 4.2 : latency-vs-accuracy tradeoff on real hardware (Qualcomm Snapdragon)
+
+### 4.1 Large Networks
+- ResNet on ImageNet : accuracy within 2% of float
+  - ResNet-50 : 76.4% (float) vs 74.9% (8-bit)
+  - better than other quantization methods with lower bit weights (TWN, FGQ, BWN)
+- Inception v3 : ReLU6 loses less accuracy than ReLU
+  - ReLU6 bounds activations to [0, 6], so easier to quantize
+
+### 4.2 MobileNets and Real Hardware
+- at the same latency, integer MobileNet is more accurate than float
+  - about 10% higher accuracy at 33ms (30 fps) on Snapdragon 835 LITTLE core
+- smaller gain on Snapdragon 821, because its float arithmetic is better optimized
+  - the benefit depends on the hardware
+- object detection (COCO) : up to 50% less runtime with about 1.8% relative accuracy loss
+- face detection : almost 2x faster with about 2% precision drop
+
+### Bit Depth Ablation
+- 8-bit and 7-bit are almost same as float
+- 4-bit shows large accuracy drop
+- weights are more sensitive to low bit depth than activations
+- with the same total bits, same bit depth for weights and activations works best
 
 ## 5. Conclusion
+- integer-only quantization scheme with simulated quantization training
+- about 4x smaller model and faster inference on ARM CPUs
+- better latency-vs-accuracy tradeoff, real-time vision possible on low-end phones
 
 ## Key Contributions
 
