@@ -182,7 +182,7 @@ PE_{(pos,2i+1)}
 
 
 ## Concepts
-- [Softmax](concepts/softmax.md)
+- [Softmax](concepts/Softmax.md)
 - [ReLU](concepts/ReLU.md)
 - [Embedding](concepts/embedding.md)
 - [Dropout](concepts/dropout.md)
