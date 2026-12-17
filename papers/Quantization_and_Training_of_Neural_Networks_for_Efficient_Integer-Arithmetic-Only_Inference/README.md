@@ -140,7 +140,7 @@ w_{fold} = \frac{\gamma w}{\sqrt{EMA(\sigma_B^2) + \epsilon}}
 - inference uses $w_{fold}$, so $w_{fold}$ is what gets quantized, not $w$
 - during training, BN is folded into the weights before simulated quantization
   - quantization error during training matches the one during inference
-  - 
+    
 ## 4. Experiments
 - two parts
   - 4.1 : accuracy of quantized training on large networks
