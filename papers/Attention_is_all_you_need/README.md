@@ -184,6 +184,6 @@ PE_{(pos,2i+1)}
 ## Concepts
 - [Softmax](concepts/Softmax.md)
 - [ReLU](concepts/ReLU.md)
-- [Embedding](concepts/embedding.md)
-- [Dropout](concepts/dropout.md)
-- [Autoregressive](concepts/autoregressive.md)
+- [Embedding](concepts/Embedding.md)
+- [Dropout](concepts/Dropout.md)
+- [Autoregressive](concepts/Autoregressive.md)
