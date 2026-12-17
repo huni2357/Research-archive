@@ -173,10 +173,32 @@ w_{fold} = \frac{\gamma w}{\sqrt{EMA(\sigma_B^2) + \epsilon}}
 - better latency-vs-accuracy tradeoff, real-time vision possible on low-end phones
 
 ## Key Contributions
+- integer-only inference keeps accuracy close to float, even on mobile devices or other resource-limited environments
+- training with simulated quantization, so the model adapts to quantization error
+- verified with real on-device measurements, not only theoretical speedup
 
 ## My Thoughts
+- interesting that the accuracy drop is only about 2%
+- inference uses integers, but training is not done in integers
+- fake quantization seems like a useful technique I want to use in future work
 
 ## Research Questions
+- the speedup from quantization depends on hardware (smaller on Snapdragon 821, where float is better optimized)
+  - which hardware characteristics decide how large the gain is?
+  - space processors are conservative and may have weak float units, so would the gain be larger there?
+- accuracy is almost the same at 8-bit and 7-bit, but drops sharply at 4-bit
+  - each bit removed halves the number of levels (8-bit: 256, 4-bit: 16)
+  - where exactly does the drop start?
+  - why are weights more sensitive to low bit depth than activations?
+- if hardware does not support 4-bit operations, does lower bit depth still give any speedup?
+  - the best bit depth may depend on both accuracy and hardware support
+- is int8 more robust to bit flips (e.g. radiation) than float32?
+  - int8 has 4x fewer bits exposed
+  - int8 errors are bounded, while a float exponent flip can make a value explode (e.g. infinity)
+  - but each bit in int8 matters more, and efficient models have less redundancy
+- if 0.31 and 0.32 both become 0.3 in the forward pass, how does training tell them apart?
+  - float weights are kept and small updates accumulate until the value crosses to the next level
+  - backward ignores rounding (straight-through estimator), how accurate is this approximation?
 
 ## Further Reading
 
