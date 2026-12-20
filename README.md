@@ -26,9 +26,7 @@ Notes, experiments, and questions from my study toward research in **Aerospace E
 | [Mathematics for Machine Learning](Textbooks/Mathematics_for_machine_learning/) | In progress (Ch. 6) |
 
 ## Research Ideas
-- how does the speedup from quantization depend on hardware, especially conservative space processors?
-- is int8 more robust to radiation-induced bit flips than float32?
-- see Research Questions in each paper note for details
+
 
 ## Study Methodology
 
