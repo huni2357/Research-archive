@@ -29,3 +29,19 @@ Notes, experiments, and questions from my study toward research in **Aerospace E
 - how does the speedup from quantization depend on hardware, especially conservative space processors?
 - is int8 more robust to radiation-induced bit flips than float32?
 - see Research Questions in each paper note for details
+
+## Study Methodology
+
+- Read research papers and examine their mathematical foundations.
+- Verify my understanding through discussions and derivations.
+- Identify limitations and formulate research questions.
+- Reproduce selected methods through computational experiments.
+
+## AI Assistance
+
+I use AI tools as study and research assistants to support
+technical discussions, mathematical verification, English
+editing, and the organization of my notes.
+
+I review the generated content and take responsibility for
+the accuracy and interpretation of these notes.
