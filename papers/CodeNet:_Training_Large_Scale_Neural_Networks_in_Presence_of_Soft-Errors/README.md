@@ -3,7 +3,7 @@
 ## Paper Information
 
 - **Authors:** Sanghamitra Dutta, Ziqian Bai, Tze Meng Low, Pulkit Grover
-- **Preprint:** [arXiv:1903.01042](https://arxiv.org/abs/1903.01042) (2019) · [PDF](https://arxiv.org/pdf/1903.01042)
+- **Preprint:** arXiv:1903.01042 (2019)
 - **Keywords:** Coded Computing, Distributed Training, Fault Tolerance, Soft Errors, MDS Codes
 
 ---
@@ -11,8 +11,6 @@
 ## Abstract
 
 CodeNet protects distributed neural network training against silent computational errors. Each layer stores coded weight blocks alongside the original blocks. When an error falls within the code's correction capacity, the workers can recover the output and continue training from the current iteration.
-
-[Worked example](#421-syndrome-decoding) · [Experiments](#5-experiments) · [My Thoughts](#my-thoughts) · [Research Questions](#research-questions)
 
 ## 1. Introduction
 
@@ -160,7 +158,7 @@ $$
 | Feedforward | $Wx$ | Same row |
 | Backpropagation | $\delta^TW$ | Same column |
 
-For single-error correction, CodeNet adds two parity rows for the forward pass and two parity columns for the backward pass. In the paper's [worked example](https://arxiv.org/pdf/1903.01042#page=19), the workers store the following blocks.
+For single-error correction, CodeNet adds two parity rows for the forward pass and two parity columns for the backward pass. In the paper's worked example, the workers store the following blocks.
 
 $$
 \begin{pmatrix}
@@ -219,7 +217,7 @@ The parity worker uses $x$ and $\delta_1+\delta_2$ from the forward and backward
 
 ### 4.1 Error Models
 
-The [two models](https://arxiv.org/pdf/1903.01042#page=9) differ in which operations can fail and what the decoder can guarantee.
+The two models differ in which operations can fail and what the decoder can guarantee.
 
 | Assumption | Model 1 (worst case) | Model 2 (probabilistic) |
 |---|---|---|
@@ -231,11 +229,11 @@ Both models assume reliable checkpointing. Under Model 2, the paper proves detec
 
 ### 4.2 Error Detection and Recovery
 
-Each layer checks its results twice per iteration. A forward check follows the row sums and precedes activation. A backward check follows the column sums. There is no immediate check after the weight update. A faulty update can surface in the next iteration when that worker first produces an output for the layer, during either O1 or O2 ([Section II-B](https://arxiv.org/pdf/1903.01042#page=8)).
+Each layer checks its results twice per iteration. A forward check follows the row sums and precedes activation. A backward check follows the column sums. There is no immediate check after the weight update. A faulty update can surface in the next iteration when that worker first produces an output for the layer, during either O1 or O2 (Section II-B).
 
 #### 4.2.1 Syndrome Decoding
 
-To see how the paper's [parity checks](https://arxiv.org/pdf/1903.01042#page=21) work, take one coordinate from each forward row sum. The numbers below illustrate the calculation. Let $a$ and $b$ be the two correct data values. The first two workers in each column store the original blocks. The next two store their sum and difference, so the four correct row outputs have the form $(a,b,a+b,a-b)^T$.
+To see how the paper's parity checks work, take one coordinate from each forward row sum. The numbers below illustrate the calculation. Let $a$ and $b$ be the two correct data values. The first two workers in each column store the original blocks. The next two store their sum and difference, so the four correct row outputs have the form $(a,b,a+b,a-b)^T$.
 
 $$
 G=\begin{pmatrix}
@@ -285,7 +283,7 @@ The second output is too large by 8. Its corrected value is $50-8=42$. The two p
 
 The second forward output block is $Cx_0+Dx_1$. Its syndrome locates the corrupted **row sum**. Either worker in that row could have caused the error. Correcting the sum also leaves any corrupted weights in memory.
 
-CodeNet [regenerates the stored state](https://arxiv.org/pdf/1903.01042#page=29) of both suspect workers. For example, healthy workers holding $A$, $B$ and the sum parities can supply the blocks needed to reconstruct the weights.
+CodeNet regenerates the stored state of both suspect workers. For example, healthy workers holding $A$, $B$ and the sum parities can supply the blocks needed to reconstruct the weights.
 
 $$
 C=(A+C)-A,\qquad D=(B+D)-B
@@ -295,7 +293,7 @@ The workers also recover their input vectors from healthy peers in the same colu
 
 ### 4.3 Number of Processors
 
-Let $P=mn$ be the number of base workers. Each check must also cover errors from the previous update. [Theorem 1](https://arxiv.org/pdf/1903.01042#page=11) budgets $t_1+t_3$ faulty workers at the forward check and $t_2+t_3$ at the backward check.
+Let $P=mn$ be the number of base workers. Each check must also cover errors from the previous update. Theorem 1 budgets $t_1+t_3$ faulty workers at the forward check and $t_2+t_3$ at the backward check.
 
 $$
 \hat P=mn+2n(t_1+t_3)+2m(t_2+t_3)
@@ -336,13 +334,13 @@ For $t=1$, CodeNet uses fewer workers than two-copy replication when $P+4\sqrt P
 
 The authors trained a three-layer network on MNIST for 2,000 iterations on Amazon EC2. Each weight matrix used a $5\times4$ base grid. CodeNet used 38 workers and replication used 40, with the same weight storage per worker.
 
-**Fault injection.** In [Section III-D](https://arxiv.org/pdf/1903.01042#page=15), each worker had a fault probability of $3\times10^{-4}$ during each of O1, O2 and O3. On a fault, the authors added a sparse random matrix to that worker's stored weight block. Its density was $0.005$ and its nonzero values were drawn uniformly from $[-5,5]$.
+**Fault injection.** In Section III-D, each worker had a fault probability of $3\times10^{-4}$ during each of O1, O2 and O3. On a fault, the authors added a sparse random matrix to that worker's stored weight block. Its density was $0.005$ and its nonzero values were drawn uniformly from $[-5,5]$.
 
 The probability $3\times10^{-4}$ describes how often a worker experiences a fault. The density $0.005$ means that a fault changes about 0.5% of that block's entries. Neither is a per-bit flip probability.
 
 ### 5.2 Results
 
-The following measurements come from the authors' [Table I](https://arxiv.org/pdf/1903.01042#page=14). Checkpoint periods are in training iterations.
+The following measurements come from the authors' Table I. Checkpoint periods are in training iterations.
 
 | Strategy | Checkpoint Period | Accuracy | Runtime (s) |
 |---|---:|---:|---:|
@@ -356,7 +354,7 @@ At 89% accuracy, CodeNet finished in 2,322 seconds. The fastest replication run 
 
 ### 5.3 Interpreting the Speedup
 
-A mismatch forced the replication baseline to reload a checkpoint and repeat work. CodeNet could correct a single error within the current layer. The two runs also used different checkpoint periods (200 versus 20 iterations). [Figure 4](https://arxiv.org/pdf/1903.01042#page=16) compares the complete training strategies, so the timing alone cannot isolate the contribution of each change.
+A mismatch forced the replication baseline to reload a checkpoint and repeat work. CodeNet could correct a single error within the current layer. The two runs also used different checkpoint periods (200 versus 20 iterations). Figure 4 compares the complete training strategies, so the timing alone cannot isolate the contribution of each change.
 
 ---
 
@@ -368,7 +366,7 @@ CodeNet saves training work when workers can repair a layer and avoid a rollback
 
 - **Fault model.** The experiment perturbs real-valued weights. In an INT8 model, flipping the sign bit and flipping the least significant bit of the same weight produce very different errors.
 - **Scale.** A four-worker forward code can protect two data outputs. The full training scheme also needs parity for the backward pass, so its worker counts do not transfer directly to a four-satellite deployment.
-- **Communication.** The paper [models communication costs](https://arxiv.org/pdf/1903.01042#page=51), including startup latency and cost per item. The EC2 measurements leave open how time-varying inter-satellite links affect synchronization and regeneration.
+- **Communication.** The paper models communication costs, including startup latency and cost per item. The EC2 measurements leave open how time-varying inter-satellite links affect synchronization and regeneration.
 
 ---
 
@@ -392,6 +390,6 @@ CodeNet saves training work when workers can repair a layer and avoid a rollback
 
 ## Further Reading
 
-- [FT-CNN: Algorithm-Based Fault Tolerance for Convolutional Neural Networks](https://arxiv.org/abs/2003.12203)
-- [CoCoI: Distributed Coded Inference System for Straggler Mitigation](https://arxiv.org/abs/2501.06856)
-- [Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic](https://arxiv.org/abs/2609.19743)
+- FT-CNN: Algorithm-Based Fault Tolerance for Convolutional Neural Networks (arXiv:2003.12203)
+- CoCoI: Distributed Coded Inference System for Straggler Mitigation (arXiv:2501.06856)
+- Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic (arXiv:2609.19743)
