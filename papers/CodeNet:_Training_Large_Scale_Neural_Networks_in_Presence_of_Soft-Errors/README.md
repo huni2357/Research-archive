@@ -395,23 +395,45 @@ The following results are reported in Table I of the original paper.
 
 ## My Thoughts
 
-- I found it interesting that the distributive property of matrix multiplication can be used to recover corrupted computational results.
-- I initially thought that recovering missing computational results would require matrix inversion.
-- The ability to maintain encoded weight matrices through rank-one updates was particularly interesting.
-- I wonder how coded computation can be applied to distributed inference in resource-constrained environments.
-- Since inference uses fixed weight matrices, reference checksums could be computed before deployment.
-- Small computational errors may have little impact on the final inference result, suggesting a potential trade-off between reliability and computational efficiency.
+- Before reading CodeNet, I had considered assigning overlapping
+  computational tasks to multiple satellites for cross-verification.
+  Since this approach seemed relatively straightforward, I expected
+  that a more systematic method had already been explored.
+
+- I was particularly interested in how syndrome decoding can
+  identify the location and magnitude of a computational error.
+
+- Applying worst-case error bounds repeatedly across DNN layers
+  may lead to overly conservative estimates of error propagation.
+
+- I think error tolerance and verification frequency should be
+  dynamically adjusted according to the potential impact of errors
+  on the final inference result and the operating environment.
+
+- Layer-wise verification may introduce significant communication
+  and synchronization overhead in distributed systems, particularly
+  in satellite constellations with limited energy budgets and
+  strict computational deadlines.
 
 ## Research Questions
 
-- How does CodeNet perform in small-scale distributed systems?
-- Can coded computation be applied to distributed DNN inference in satellite constellations?
-- Can redundancy be dynamically adjusted according to environmental conditions?
-- Can weighted checksums identify both the location and magnitude of corrupted weights?
-- How does the spectral norm of each weight matrix affect error propagation?
-- Can layer-specific error tolerance thresholds reduce unnecessary error correction?
-- How frequently should computational results be verified to minimize communication overhead?
-- How do correlated errors affect the reliability of coded computation?
+- How can tighter bounds on error propagation across DNN layers
+  be derived without becoming excessively conservative?
+
+- Can the impact of intermediate computational errors on the
+  final classification result be estimated during inference?
+
+- Can error tolerance, verification frequency, and redundancy
+  be dynamically adjusted according to radiation exposure,
+  energy availability, and computational deadlines?
+
+- How does communication latency affect the performance of
+  CodeNet in distributed systems with time-varying network
+  conditions?
+
+- Can the architectural characteristics of CNNs and RNNs,
+  such as weight sharing, be exploited to improve the efficiency
+  of coded computation?
 
 ## Further Reading
 
