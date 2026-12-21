@@ -125,7 +125,10 @@ $$
 If the workers apply ReLU before checking the sum, even correct outputs can fail the check.
 
 $$
-\operatorname{ReLU}(-3+5)=2 \ne 5=\operatorname{ReLU}(-3)+\operatorname{ReLU}(5)
+\begin{aligned}
+\mathrm{ReLU}(-3+5) &= 2 \\
+\mathrm{ReLU}(-3)+\mathrm{ReLU}(5) &= 0+5 = 5
+\end{aligned}
 $$
 
 ### 3.2 Backpropagation
